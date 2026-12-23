@@ -1,0 +1,44 @@
+var e=Math.PI*2,t=[.62,.86,.22],n=[1,.8,.32],r=[.72,.95,.86],i=[1,1,1],a=[t,n,r],o=Math.random,s=e=>e[Math.floor(o()*e.length)],c=()=>(o()+o()+o()-1.5)*.67;function l(t){let n=o()*2-1,r=o()*e,i=Math.sqrt(1-n*n);return[t*i*Math.cos(r),t*n,t*i*Math.sin(r)]}var u=(e,t)=>[e[0]+t[0],e[1]+t[1],e[2]+t[2]],d=(e,t,n)=>[e[0]+(t[0]-e[0])*n,e[1]+(t[1]-e[1])*n,e[2]+(t[2]-e[2])*n],f={spin:.35,point(t){let n=t%3,r=o()*2.3-1.15,i=r*2.5+n*e/3,s=.5+.12*Math.sin(r*2),l=[.15,.09,.09][n];return[[Math.cos(i)*s+c()*l,r,Math.sin(i)*s+c()*l],a[n]]}},p={spin:.12,point(e){if(e%5<2)return[u(l(.42+(o()<.25?o()*.22:0)),[0,.52,0]),n];let r=Math.floor(o()*7)-3,i=Math.floor(o()*7)-3,a=o()<.6,s=o(),c=o();return a&&o()<.5&&(s=Math.round(s*3)/3),a&&(c=Math.round(c*2)/2),[[(r+s*.8-.4)*.34,-.72+c*.14,(i+c*.55-.3)*.34],o()<.12?n:t]}},m={spin:.22,point(){let e=.52,t=()=>(Math.floor(o()*4)-1.5)*e,r=[t(),t(),t()];return o()<.52?[u(r,l(.085)),n]:(r[Math.floor(o()*3)]=(o()*3-1.5)*e,[r,[.62,.62,.62]])}};function h(){let n=[5,8,8,4],i=[.42,.72,.72,.34],a=n.map((t,n)=>Array.from({length:t},(r,a)=>{let o=a/t*e+n*.4;return[-.96+n*.64,Math.sin(o)*i[n],Math.cos(o)*i[n]]})),c=a.flatMap((e,n)=>e.map(e=>({position:e,color:n%3?r:t}))),f=a.slice(0,-1).flatMap((e,t)=>e.flatMap((e,n)=>a[t+1].filter((e,t)=>n+t===0||o()<.42).map(t=>[e,t])));return{spin:.18,point(){if(o()<.45){let{position:e,color:t}=s(c);return[u(e,l(.065)),t]}let[e,t]=s(f);return[d(e,t,o()),[.42,.66,.58]]}}}var g={spin:.1,point(n){let i=o()*e,a=o()*e,s=.12*Math.sqrt(o()),c=.62+s*Math.cos(a),[l,u,d]=[Math.cos(i)*c,Math.sin(i)*c,s*Math.sin(a)];return n%2?[[l-.34,u,d],t]:[[l+.34,d,u],r]}},_={spin:0,point(e){let r=e%3==0,a=o();if(r&&Math.floor(a*22)%2)return[[(o()*2-1)*1.6,(o()*2-1)*1.4,(o()*2-1)*1.2],[.12,.24,.18]];let s=Math.sin(Math.PI*a)**.75*.46,c=!r&&o()<.16,l=r||o()<.2?o()<.5?-1:1:o()*2-1,u=a*1.7-.85,d=c?0:l*s,f=.75,p=u*Math.cos(f)-d*Math.sin(f),m=u*Math.sin(f)+d*Math.cos(f),h=-d*d*.8;return r?[[-p*.62-.52,m*.62-.5,h],n]:[[p+.22,m+.18,h],c?i:t]}},v={spin:.3,point(t){let n=t%4;if(n===3){let t=o()*e;return[[Math.cos(t)*.85,c()*.015,Math.sin(t)*.85],[.35,.5,.43]]}let r=n*e/3;return[u([Math.cos(r)*.85,0,Math.sin(r)*.85],l([.34,.27,.27][n])),a[n]]}};function y(){let[e,n]=[450,496],i=document.createElement(`canvas`);i.width=e,i.height=n;let a=i.getContext(`2d`,{willReadFrequently:!0}),o=[];if(a){a.fill(new Path2D(`M1 141.3H58V360C58 403.5 91.6 438.2 135.3 438.2S213 403.5 213 360V296.5C228.4 324.5 248.4 350.5 269 371.2 263.4 441.5 206 494.5 134.8 494.5 60.4 494.5 1 434.8 1 360ZM130.2 38.2C173 36.5 207.5 57.5 213 91.5 212.2 36 255.5 1.3 320 1.3 320.8 55 298.4 102.6 246.4 110.6 248.2 85.6 261.5 60.5 279.8 40.6 243.5 60 224.4 98.5 224.4 141.5 224.4 213.5 264.7 268.8 315.6 319.6H331C367 319.6 391.7 294.7 391.7 258.6 391.7 222 367.5 198 331 198H255.2C248.8 179.4 244.9 160.5 244.2 141.3H332C402 141.3 448.7 191.5 448.7 258.5 448.7 315.5 414 358.3 366.2 371.2 398.7 407.5 427.7 447.5 448.6 492H379.5C361.7 458.4 344.7 430.2 324.3 404.6 300 375 279.7 354.3 253.8 321 217.7 271.8 200 221.5 200 176 200 158.8 201.5 143.4 205 127.3 200 116.4 194.6 104.6 186.4 90.7 176.8 74.7 163 66 150.6 59.8 142.6 53.5 135.8 46.6 130.2 38.2Z`));let{data:t}=a.getImageData(0,0,e,n);for(let r=0;r<e*n;r+=3)t[r*4+3]>128&&o.push([r%e,Math.floor(r/e)])}return{spin:0,point(){let[i,a]=o.length>0?s(o):[e/2,n/2];return[[(i-225)/232,(248-a)/232,c()*.16],d(t,r,a/n)]}}}function b({spin:e,point:t},n){let r=new Float32Array(n*3),i=new Float32Array(n*3);for(let e=0;e<n;e++){let[n,a]=t(e);r.set(n,e*3),i.set(a,e*3)}return{spin:e,positions:r,colors:i}}function x(e,t){let n={helix:()=>f,sun:()=>p,lattice:()=>m,network:h,rings:()=>g,leaf:()=>_,orbits:()=>v,mark:y};return e.map(e=>{let r=n[e];if(!r)throw Error(`Неизвестная фигура: ${e}`);return b(r(),t)})}var S=860,C=9;function w(e,t,n,r){let i=e.createProgram();for(let[t,n]of[[e.VERTEX_SHADER,`
+attribute vec3 fromPosition, toPosition, fromColor, toColor;
+attribute float seed;
+uniform float progress, time, fromSpin, toSpin, pointSize, zoom;
+uniform vec2 aspect, offset, pointer;
+varying vec3 color;
+varying float fade;
+
+vec3 turn(vec3 p, float angle) {
+  float s = sin(angle), c = cos(angle);
+  return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s);
+}
+
+void main() {
+  float k = clamp(progress * 1.7 - seed * .7, 0., 1.);
+  k = k * k * (3. - 2. * k);
+  vec3 p = mix(turn(fromPosition, fromSpin * time), turn(toPosition, toSpin * time), k);
+
+  float scatter = sin(k * 3.14159);
+  p += scatter * vec3(sin(seed * 91. + time), cos(seed * 57. + time * 1.1), sin(seed * 33.)) * .55;
+  p += .012 * vec3(sin(time * 1.3 + seed * 60.), cos(time * 1.1 + seed * 90.), 0.);
+
+  p = turn(p, sin(time * .35) * .3);
+  float tilt = .22;
+  p = vec3(p.x, p.y * cos(tilt) - p.z * sin(tilt), p.y * sin(tilt) + p.z * cos(tilt));
+
+  float depth = 3.6 - p.z;
+  vec2 q = p.xy * zoom * 3.6 / depth / aspect + offset;
+  vec2 away = (q - pointer) * aspect;
+  q += normalize(away + .0001) / aspect * .13 * (1. - smoothstep(0., .34, length(away)));
+
+  gl_Position = vec4(q, 0., 1.);
+  gl_PointSize = pointSize * (1.7 + 2.6 * fract(seed * 17.)) * 3.6 / depth * (.85 + .4 * sin(time * 2. + seed * 200.));
+  color = mix(fromColor, toColor, k);
+  fade = clamp(1.5 - depth * .27, .18, 1.);
+}`],[e.FRAGMENT_SHADER,`
+precision mediump float;
+varying vec3 color;
+varying float fade;
+
+void main() {
+  float d = length(gl_PointCoord - .5);
+  gl_FragColor = vec4(color * (1. - smoothstep(.12, .5, d)) * fade * .8, 1.);
+}`]]){let r=e.createShader(t);if(!r)return null;e.shaderSource(r,n),e.compileShader(r),e.attachShader(i,r)}if(e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))return null;e.useProgram(i),e.enable(e.BLEND),e.blendFunc(e.ONE,e.ONE),e.clearColor(.016,.114,.075,1);let a=t=>{let n=e.createBuffer();return e.bindBuffer(e.ARRAY_BUFFER,n),e.bufferData(e.ARRAY_BUFFER,t,e.STATIC_DRAW),n},o=(t,n)=>{let r=e.getAttribLocation(i,t);return e.enableVertexAttribArray(r),t=>{e.bindBuffer(e.ARRAY_BUFFER,t),e.vertexAttribPointer(r,n,e.FLOAT,!1,0,0)}},s=t=>e.getUniformLocation(i,t),c=n.map(({spin:e,positions:t,colors:n})=>({spin:e,positions:a(t),colors:a(n)})),l=o(`fromPosition`,3),u=o(`toPosition`,3),d=o(`fromColor`,3),f=o(`toColor`,3);o(`seed`,1)(a(r));let p=s(`progress`),m=s(`time`),h=s(`fromSpin`),g=s(`toSpin`),_=s(`pointSize`),v=s(`zoom`),y=s(`aspect`),b=s(`offset`),x=s(`pointer`);return n=>{let{clientWidth:i,clientHeight:a,width:o,height:s}=t,C=Math.min(c.length-2,Math.floor(n.position)),w=c[C],T=c[C+1],E=i>S,D=i/a;l(w.positions),u(T.positions),d(w.colors),f(T.colors),e.viewport(0,0,o,s),e.uniform1f(p,n.position-C),e.uniform1f(m,n.time),e.uniform1f(h,w.spin),e.uniform1f(g,T.spin),e.uniform1f(_,o/i*Math.max(.9,Math.min(1.35,a/820))),e.uniform1f(v,E?Math.min(.74,D*.42):.56),e.uniform2f(y,Math.max(D,1),Math.max(1/D,1)),e.uniform2f(b,E?.48:0,E?-.05:.36),e.uniform2f(x,...n.pointer),e.clear(e.COLOR_BUFFER_BIT),e.drawArrays(e.POINTS,0,r.length)}}function T(e){let t=innerHeight/2,n=e.map(e=>{let{top:n,height:r}=e.getBoundingClientRect();return n+r/2-t}),r=n.findIndex(e=>e>0);if(r===0)return 0;if(r===-1)return n.length-1;let i=-n[r-1]/(n[r]-n[r-1]);return r-1+Math.min(1,Math.max(0,(i-.34)/.32))}var E=document.querySelector(`#field`),D=document.querySelector(`#field-toggle`),O=[...document.querySelectorAll(`[data-shape]`)];E&&D&&function(e,t,n){let r=e.getContext(`webgl`,{alpha:!1,antialias:!1});if(!r||n.length<2)return;let i=innerWidth>S?3e4:12e3,a=x(n.map(e=>e.dataset.shape??``),i),o=Float32Array.from({length:i},Math.random),s=w(r,e,a,o);if(!s){e.hidden=!0;return}let c={position:T(n),time:4,pointer:[C,C]},l=[C,C],u=!matchMedia(`(prefers-reduced-motion: reduce)`).matches,d=0,f=0,p=e=>{if(d=0,u){let t=Math.min(.05,Math.max(0,(e-f)/1e3));f=e,c.time+=t,c.position+=(T(n)-c.position)*Math.min(1,t*7),c.pointer[0]+=(l[0]-c.pointer[0])*.12,c.pointer[1]+=(l[1]-c.pointer[1])*.12,m()}else c.position=Math.round(T(n));s?.(c)},m=()=>{d||=requestAnimationFrame(p)},h=()=>{let t=Math.min(2,devicePixelRatio||1),n=Math.round(e.clientWidth*t),r=Math.round(e.clientHeight*t);(e.width!==n||e.height!==r)&&(e.width=n,e.height=r),m()},g=()=>{t.textContent=u?`Pause`:`Play`,t.setAttribute(`aria-label`,u?`Pause animation`:`Play animation`)};addEventListener(`resize`,h),addEventListener(`scroll`,m,{passive:!0}),addEventListener(`pointermove`,({pointerType:t,clientX:n,clientY:r})=>{t!==`touch`&&(l=[n/e.clientWidth*2-1,1-r/e.clientHeight*2],c.pointer[0]>5&&(c.pointer=[...l]))}),document.documentElement.addEventListener(`pointerleave`,()=>{l=[C,C],c.pointer=[C,C]}),t.addEventListener(`click`,()=>{u=!u,f=performance.now(),g(),m()}),e.addEventListener(`webglcontextlost`,e=>{e.preventDefault(),s=null}),e.addEventListener(`webglcontextrestored`,()=>{s=w(r,e,a,o),m()}),g(),t.hidden=!1,f=performance.now(),h()}(E,D,O);
